@@ -5,7 +5,7 @@ using HarmonyLib;
 using PiggyBankBuster.Config.Shop;
 using PiggyBankBuster.Progression;
 
-namespace BillsAP;
+namespace BillsAP.Patches;
 
 [HarmonyPatch(typeof(ShopManager), nameof(ShopManager.IsHammerOwned))]
 public static class IsHammerOwnedPatch

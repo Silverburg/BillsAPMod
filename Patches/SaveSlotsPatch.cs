@@ -1,7 +1,7 @@
 using HarmonyLib;
 using PiggyBankBuster.Persistence;
 
-namespace BillsAP;
+namespace BillsAP.Patches;
 
 [HarmonyPatch(typeof(SaveSlots), nameof(SaveSlots.GetFileName))]
     public static class GetFileNamePatch
@@ -17,7 +17,7 @@ namespace BillsAP;
     {
         static void Postfix(ref string __result)
         {
-            __result = __result.Insert(__result.LastIndexOf('\\'),"\\AP_Save");
+            //__result = __result.Insert(__result.LastIndexOf('\\'),"\\AP_Save");
             Plugin.BepInLog.LogInfo($"Slot path: {__result}");
         }
     }

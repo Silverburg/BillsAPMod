@@ -3,7 +3,7 @@ using System.Linq;
 using BepInEx;
 using UnityEngine;
 
-namespace BillsAP;
+namespace BillsAP.Archipelago;
 
 // shamelessly stolen from oc2-modding https://github.com/toasterparty/oc2-modding/blob/main/OC2Modding/GameLog.cs
 public static class ArchipelagoConsole

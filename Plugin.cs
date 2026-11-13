@@ -5,6 +5,7 @@ using HarmonyLib;
 using UnityEngine;
 using System.Threading.Tasks;
 using PiggyBankBuster.Gameplay;
+using BillsAP.Archipelago;
 
 namespace BillsAP;
 

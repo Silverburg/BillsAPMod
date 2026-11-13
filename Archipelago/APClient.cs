@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading;
 using Archipelago.MultiClient.Net;
@@ -7,8 +8,10 @@ using Archipelago.MultiClient.Net.Enums;
 using Archipelago.MultiClient.Net.Helpers;
 using Archipelago.MultiClient.Net.Models;
 using Archipelago.MultiClient.Net.Packets;
+using HarmonyLib;
+using BillsAP.Patches;
 
-namespace BillsAP;
+namespace BillsAP.Archipelago;
 
 public class ArchipelagoClient
 {
@@ -16,7 +19,7 @@ public class ArchipelagoClient
     private const string Game = "Bills Must Be Paid";
 
     public static bool Authenticated;
-    private bool attemptingConnection;
+    private bool _attemptingConnection;
 
     public static ArchipelagoData ServerData = new();
     private DeathLinkHandler DeathLinkHandler;
@@ -28,7 +31,7 @@ public class ArchipelagoClient
     /// <returns></returns>
     public void Connect()
     {
-        if (Authenticated || attemptingConnection) return;
+        if (Authenticated || _attemptingConnection) return;
 
         try
         {
@@ -45,17 +48,24 @@ public class ArchipelagoClient
 
     public void TrySendLocationByName(string name)
     {
-        //Plugin.BepInLog.LogInfo(session.Locations.AllLocationsChecked.ToString());
         session.Locations.CompleteLocationChecks(GetLocationIdByName(name));
-        //Plugin.BepInLog.LogInfo(session.Locations.AllLocationsChecked.ToString());
     }
 
     public void TrySendLocationsByIds(long[] ids)
     {
-        //Plugin.BepInLog.LogInfo(session.Locations.AllLocationsChecked.ToString());
-        Plugin.BepInLog.LogInfo($"Attempting to unlock location ids: {ids[0]}");
-        session.Locations.CompleteLocationChecks(ids);
-        //Plugin.BepInLog.LogInfo(session.Locations.AllLocationsChecked.ToString());
+        List<long> idsToSend = new List<long>{};
+        foreach(long id in ids)
+        {
+            if (!HasLocationBeenChecked(id))
+            {
+                idsToSend.Add(id);
+            }
+        }
+
+        if(idsToSend.Count > 0)
+        {
+            session.Locations.CompleteLocationChecks(idsToSend.ToArray());    
+        }
     }
 
     public bool HasLocationBeenChecked(long id)
@@ -98,7 +108,7 @@ public class ArchipelagoClient
         {
             Plugin.BepInLog.LogError(e);
             HandleConnectResult(new LoginFailure(e.ToString()));
-            attemptingConnection = false;
+            _attemptingConnection = false;
         }
     }
 
@@ -137,7 +147,7 @@ public class ArchipelagoClient
 
         Plugin.BepInLog.LogInfo(outText);
         // ArchipelagoConsole.LogMessage(outText);
-        attemptingConnection = false;
+        _attemptingConnection = false;
     }
 
     /// <summary>
@@ -168,13 +178,11 @@ public class ArchipelagoClient
 
         ServerData.Index++;
 
-        Plugin.BepInLog.LogInfo($"----------");
-        Plugin.BepInLog.LogInfo($"Received {receivedItem.ItemDisplayName} now do something with it!");
         Plugin.BepInLog.LogInfo($"{receivedItem.ItemGame} -- {receivedItem.ItemId} -- {receivedItem.ItemName} -- {receivedItem.LocationDisplayName} -- {receivedItem.LocationGame} -- {receivedItem.LocationId} -- {receivedItem.LocationName} -- {receivedItem.Player}");
 
         switch (receivedItem.ItemDisplayName){
             case "Progressive Piggy":
-                PiggyUnlockUpdates.piggyCount++;
+                PiggyUnlockUpdates.PiggyCount++;
                 return;
             case "Progressive Hammer":
                 ShopManagerUpdates.hammerCount++;
@@ -189,7 +197,7 @@ public class ArchipelagoClient
 
     private void CheckForGoal()
     {
-        if(PiggyUnlockUpdates.piggyCount >= 3)
+        if(PiggyUnlockUpdates.PiggyCount >= 3)
         {
             session.SetGoalAchieved();
         }

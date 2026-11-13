@@ -14,6 +14,7 @@
     </RestoreAdditionalProjectSources>
     <RootNamespace>BillsAP</RootNamespace>
     <GameInstallDir Condition="'$(GameInstallDir)' == ''">D:\Steam\steamapps\common\Bills Must Be Paid\BillsMustBePaid</GameInstallDir>
+    <debugType>portable</debugType>
   </PropertyGroup>
 
   <ItemGroup>
@@ -61,5 +62,6 @@
     </Reference>
 
     <Reference Include="$(GameInstallDir)\BepInEx\interop\UnityEngine*Module.dll" />
+    <Reference Include="$(GameInstallDir)\BepInEx\interop\Il2CppSystem.Numerics.dll" />
   </ItemGroup>
 </Project>

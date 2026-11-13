@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using Archipelago.MultiClient.Net.BounceFeatures.DeathLink;
 using BepInEx;
 
-namespace BillsAP;
+namespace BillsAP.Archipelago;
 
 public class DeathLinkHandler
 {

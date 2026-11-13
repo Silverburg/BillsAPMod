@@ -4,7 +4,7 @@ using PiggyBankBuster.Progression;
 using PiggyBankBuster.UI;
 using UnityEngine;
 
-namespace BillsAP;
+namespace BillsAP.Patches;
 
 [HarmonyPatch(typeof(SkillTreeUI), nameof(SkillTreeUI.Show))]
     public static class GetAllNodesPatch

@@ -1,11 +1,7 @@
 using HarmonyLib;
-using PiggyBankBuster.Config;
-using PiggyBankBuster.DebugConsole;
-using PiggyBankBuster.Progression;
 using PiggyBankBuster.UI;
-using UnityEngine;
 
-namespace BillsAP;
+namespace BillsAP.Patches;
 
 [HarmonyPatch(typeof(MainMenuUI), nameof(MainMenuUI.SetVisible))]
     public static class SetVisiblePatch

@@ -1,17 +1,7 @@
 using HarmonyLib;
 using PiggyBankBuster.Economy;
 
-namespace BillsAP;
-
-[HarmonyPatch(typeof(BillManager), nameof(BillManager.CreateBill))]
-    public static class CreateBillPatch
-    {
-    
-        static void Postfix(BillData __result)
-        {
-            Plugin.BepInLog.LogInfo($"Created bill {__result.displayName}.");
-        }
-    }
+namespace BillsAP.Patches;
 
 [HarmonyPatch(typeof(BillManager), nameof(BillManager.TryPayBill))]
     public static class TryPayBillPatch
