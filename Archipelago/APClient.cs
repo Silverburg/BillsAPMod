@@ -17,7 +17,7 @@ public class ArchipelagoClient
     public const string APVersion = "0.5.0";
     private const string Game = "Bills Must Be Paid";
 
-    public static bool Authenticated;
+    public bool Authenticated;
     private bool _attemptingConnection;
 
     public static ArchipelagoData ServerData = new();
@@ -163,6 +163,11 @@ public class ArchipelagoClient
     public void SendMessage(string message)
     {
         session.Socket.SendPacketAsync(new SayPacket { Text = message });
+    }
+
+    public string GetRoomHash()
+    {
+        return session.ConnectionInfo.Uuid;
     }
 
     /// <summary>

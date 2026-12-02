@@ -8,6 +8,11 @@ namespace BillsAP.Patches;
     {
         static void Postfix(ref string __result)
         {
+            if (Plugin.ArchipelagoClient != null &&
+                Plugin.ArchipelagoClient.Authenticated)
+            {
+                __result = Plugin.ArchipelagoClient.GetRoomHash(); // Run the game's normal New Game behavior.
+            }
             Plugin.BepInLog.LogInfo($"File name: {__result}");
         }
     }
@@ -17,7 +22,7 @@ namespace BillsAP.Patches;
     {
         static void Postfix(ref string __result)
         {
-            //__result = __result.Insert(__result.LastIndexOf('\\'),"\\AP_Save");
+            __result = __result.Insert(__result.LastIndexOf('\\'),"\\AP_Save");
             Plugin.BepInLog.LogInfo($"Slot path: {__result}");
         }
     }
